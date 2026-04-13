@@ -1,0 +1,458 @@
+##task 1
+Tuple = (4, 6, 3, 9, 12, 24, 24, 76, 63)
+# 24 ededinin indeksi: 5 6
+for i in range(len(Tuple)):
+    if Tuple[i] == 24:
+        print(i, end=" ")
+        
+##task 2
+Tuple = (4, 6, 3, 9, 12, 24, 24, 76, 63)
+# 3-e bolunen ededler:
+for x in Tuple:
+    if x % 3 == 0:
+        print(x, end=" ")
+        
+        
+##task 3
+list1 = []
+for i in range(5):
+    eded = int(input(f"{i+1}. "))
+    list1.append(eded)
+
+list2 = []
+for x in list1:
+    list2.append(x + 5)
+
+print("List1 =", list1)
+print("List2 =", list2)
+
+##task 4 
+list1 = []
+for i in range(5):
+    eded = int(input(f"{i+1}. "))
+    list1.append(eded)
+
+list2 = []
+for x in list1:
+    if x % 2 != 0:
+        list2.append(x)
+
+print("List1 =", list1)
+print("List2 =", list2)
+
+## task 5 
+import random
+mylist = []
+for i in range(7):
+    mylist.append(random.randint(0, 10))
+print("List =", mylist)
+
+cem = 0
+hasil = 1
+for x in mylist:
+    cem += x
+    hasil *= x
+
+ededi_orta = cem / 7
+
+max_element = mylist[0]
+max_index = 0
+min_element = mylist[0]
+min_index = 0
+
+for i in range(len(mylist)):
+    if mylist[i] > max_element:
+        max_element = mylist[i]
+        max_index = i
+    if mylist[i] < min_element:
+        min_element = mylist[i]
+        min_index = i
+
+print(f"Cem={cem} Hasil={hasil} Ededi orta={ededi_orta:.2f}")
+print(f"En boyuk eded={max_element} indeks={max_index}")
+print(f"En kicik eded={min_element} indeks={min_index}")
+
+
+## task 6 
+import random
+massiv = []
+for i in range(10):
+    massiv.append(random.randint(0, 100))
+print(massiv)
+
+kicik_cem = 0
+kicik_say = 0
+boyuk_cem = 0
+boyuk_say = 0
+
+for x in massiv:
+    if x < 50:
+        kicik_cem += x
+        kicik_say += 1
+    else:
+        boyuk_cem += x
+        boyuk_say += 1
+
+if kicik_say > 0:
+    print(f"[0, 50) araliginda ededi orta = {kicik_cem/kicik_say}")
+if boyuk_say > 0:
+    print(f"[50, 100] araliginda ededi orta = {boyuk_cem/boyuk_say}")
+
+ 
+## task 7 
+kvadratlar = []
+for i in range(1, 16):
+    kvadratlar.append(i**2)
+
+print("Ilk 5 element:", kvadratlar[:5])
+print("Son 5 element:", kvadratlar[-5:])
+
+
+## task 9 
+def ortaq_var_mi(l1, l2):
+    for x in l1:
+        if x in l2:
+            return True
+    return False
+
+list1 = [1, 2, 3]
+list2 = [2, 4, 6]
+if ortaq_var_mi(list1, list2):
+    print("Cavab: ortaq element var.")
+else:
+    print("Cavab: yoxdur.")
+    
+    
+    
+##task 10 
+list1 = [11, 22, 33, 44, 55]
+list2 = [12, 23, 33, 45, 55]
+tekrarlar = []
+say = 0
+
+for i in range(len(list1)):
+    if list1[i] == list2[i]:
+        tekrarlar.append(list1[i])
+        say += 1
+
+print("Tekrarlanan elementlər:", tekrarlar)
+print("Eyni indeksde yerleshen eyni elementlerin sayi =", say)
+
+
+
+## task 11
+list1 = [3, 4, 6, 7, 23]
+birinci = list1[0]
+list2 = []
+
+for i in range(1, len(list1)):
+    list2.append(list1[i])
+list2.append(birinci)
+
+print("List2 =", list2)
+
+
+## task 12
+list1 = ['A', 'B', 'C']
+list2 = [1, 2, 3]
+yeni_list = []
+
+for i in range(len(list1)):
+    yeni_list.append([list1[i], list2[i]])
+
+print("Yeni list =", yeni_list)
+
+
+## task 13
+mylist = [5, 7, 5, 9, 2, 6, 4, 3, 2, 5, 6]
+cem = 0
+for x in mylist:
+    if x % 2 == 0:
+        break
+    cem += x
+print("Listin ilk cüt ədədinə qədər olan cəm:", cem)
+
+
+
+
+## task 14
+import random
+n = int(input("Listin ölçüsü N: "))
+list1 = []
+for i in range(n):
+    list1.append(random.randint(10, 50))
+print("List1 =", list1)
+
+list2 = []
+for x in list1:
+    kok = x**0.5
+    if kok == int(kok):
+        list2.append(x)
+print("List2 =", list2)
+
+
+
+
+
+## task 15
+import random
+n = int(input("Ededlerin sayi N: "))
+list1 = []
+for i in range(n):
+    list1.append(random.randint(100, 999))
+print("List1 =", list1)
+
+list2 = []
+for x in list1:
+    son_reqem = x % 10
+    onluq_reqem = (x // 10) % 10
+    ferq = abs(onluq_reqem - son_reqem)
+    cem = onluq_reqem + son_reqem
+    if ferq % 2 != 0 and cem % 2 != 0:
+        list2.append(x)
+print("List2 =", list2)
+## task 16
+def is_prime(n):
+    if n < 2: return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+n = int(input("Ededlerin sayi N: "))
+import random
+A = [random.randint(0, 100) for _ in range(n)]
+B = [x for x in A if is_prime(x)]
+print("A =", A)
+print("B =", B)
+
+
+
+
+
+
+## task 17
+import random
+A = [random.randint(-10, 10) for _ in range(10)]
+B = []
+for x in A:
+    if x < 0 and x % 2 == 0:
+        B.append(x)
+print("A =", A)
+print("B =", B)
+
+
+
+
+
+
+
+
+
+## task 18
+list1 = [1, 2, 'aasf', '1', '123', 123]
+list2 = []
+for x in list1:
+    if type(x) == int:
+        list2.append(x)
+print("List2 =", list2)
+
+
+
+## task 19
+n = int(input("Musbet tam eded: "))
+bolenler = []
+for i in range(1, n + 1):
+    if n % i == 0:
+        bolenler.append(i)
+print("List =", bolenler)
+
+
+## task 20
+import random
+A = [random.randint(-100, 100) for _ in range(8)]
+musbetler = []
+menfiler = []
+say = 0
+
+for x in A:
+    if x >= 0:
+        musbetler.append(x)
+        if x > 0: say += 1
+    else:
+        menfiler.append(x)
+
+B = musbetler + menfiler
+print("A =", A)
+print("B =", B)
+print("Musbet ədədlərin sayi:", say)
+
+
+
+
+## task 22
+import random
+A = [random.randint(-100, 100) for _ in range(8)]
+musbetler = []
+menfiler = []
+say = 0
+
+for x in A:
+    if x >= 0:
+        musbetler.append(x)
+        if x > 0: say += 1
+    else:
+        menfiler.append(x)
+
+B = musbetler + menfiler
+print("A =", A)
+print("B =", B)
+print("Musbet ədədlərin sayi:", say)
+
+
+
+
+
+## task 24
+
+mylist = [10, 5, 8, 20, 15, 20, 5]
+# Unikal elementləri seçib sıralayırıq
+unikal = sorted(list(set(mylist)))
+print("2-ci minimum:", unikal[1])
+print("2-ci maksimum:", unikal[-2])
+
+
+
+## task 26
+
+# Klaviaturadan daxil etmə: "3455345"
+s = input("Massiv: ")
+massiv = [int(x) for x in s]
+max_val = massiv[0]
+for x in massiv:
+    if x > max_val:
+        max_val = x
+
+say = 0
+for x in massiv:
+    if x == max_val:
+        say += 1
+
+print("Maksimal qiymət", max_val)
+print("Elementlərin sayı", say)
+
+
+
+
+
+## task 28
+import random
+article_list = ["the", "a", "one", "some", "any"]
+noun_list = ["boy", "girl", "dog", "town", "car"]
+verb_list = ["drove", "jumped", "ran", "walked", "skipped"]
+preposition_list = ["to", "from", "over", "under", "on"]
+
+for _ in range(5):
+    art1 = random.choice(article_list).capitalize()
+    noun1 = random.choice(noun_list)
+    verb = random.choice(verb_list)
+    prep = random.choice(preposition_list)
+    art2 = random.choice(article_list)
+    noun2 = random.choice(noun_list)
+    print(f"{art1} {noun1} {verb} {prep} {art2} {noun2}.")
+    
+    
+    
+## task 29
+f = int(input("fizika: "))
+r = int(input("riyaziyyat: "))
+k = int(input("kimya: "))
+i = int(input("ingilis: "))
+a = int(input("ana dili: "))
+
+cavablar = [f, r, k, i, a]
+A, B, C, D, E = 0, 0, 0, 0, 0
+
+for q in cavablar:
+    if 91 <= q <= 100: A += 1
+    elif 81 <= q < 91: B += 1
+    elif 71 <= q < 81: C += 1
+    elif 61 <= q < 71: D += 1
+    else: E += 1
+
+print("cavablariniz:", cavablar)
+print(f"{A} eded A, {B} eded B, {C} eded C, {D} eded D, ve {E} eded kesriniz var")
+
+
+## task 30
+suallar = ["fizika", "riyaziyyat", "kimya", "ingilis", "ana dili"]
+cavablar = []
+for s in suallar:
+    c = input(f"{s} imtahanini kecdiniz mi? he/yox: ")
+    cavablar.append(c)
+
+he_sayi = 0
+for c in cavablar:
+    if c == "he": he_sayi += 1
+
+if he_sayi >= 4: status = "elaci"
+elif he_sayi == 3: status = "yaxshi"
+elif he_sayi == 2: status = "kafi"
+else: status = "pis"
+
+print("cavablariniz:", cavablar)
+print("Sizin tedris veziyyetiniz beledir:", status)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
